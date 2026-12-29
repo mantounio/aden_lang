@@ -4,7 +4,18 @@ using aden.Token;
 
 namespace aden.Lexer;
 
-public class Lexer
+public class Lexer(string source)
 {
-    private string _source;
+    private string _source = source;
+    
+    private int start = 0;
+    private int pos = 0;
+    private int line = 1;
+
+    public void Tokenize()
+    {
+        char curr = _source[pos];
+
+        
+    }
 }
