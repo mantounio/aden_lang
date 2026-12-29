@@ -1,11 +1,11 @@
 using System;
 
-namespace aden.Token.TokenType;
+namespace aden.Token.Type;
 
 public enum TokenType
 {
     // single characters
-    LEFT_PAREN,
+    LEFT_PAREN, 
     RIGHT_PAREN,
     LEFT_BRACKET,
     RIGHT_BRACKET,
@@ -19,4 +19,6 @@ public enum TokenType
     MINUS,
     STAR,
     SUB,
+    MODULO,
+    DIV,
 }
