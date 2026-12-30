@@ -49,7 +49,10 @@ public class Lexer(string source)
             case '.' : add_token(TokenType.DOT);break;
 
             // double character to Tokens:
-            case '>':add_token(next_is('=') ? TokenType.GREATER_EQUAL : TokenType.GREATER);break;
+            case '>' : add_token(next_is('=') ? TokenType.GREATER_EQUAL : TokenType.GREATER);break;
+            case '<' : add_token(next_is('=') ? TokenType.LESS_EQUAL : TokenType.LESS);break;
+            case '=' : add_token(next_is('=') ? TokenType.EQUAL_EQUAL : TokenType.EQUAL);break;
+            case '!' : add_token(next_is('=') ? TokenType.BANG_EQUAL : TokenType.BANG);break;
 
             // omitting whitespace characters
             case ' ':
@@ -78,7 +81,7 @@ public class Lexer(string source)
             pos++;
             return true;
         }
-        
+
         return false;
     }
 }
