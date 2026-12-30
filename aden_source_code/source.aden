@@ -1,3 +1,4 @@
+// this is my first comment for this language
 ()
 []
 {}
@@ -7,6 +8,7 @@
 *
 ,
 :
+// this is another comment
 ;
 >=
 >

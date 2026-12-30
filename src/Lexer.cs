@@ -54,6 +54,21 @@ public class Lexer(string source)
             case '=' : add_token(next_is('=') ? TokenType.EQUAL_EQUAL : TokenType.EQUAL);break;
             case '!' : add_token(next_is('=') ? TokenType.BANG_EQUAL : TokenType.BANG);break;
 
+            case '/':
+                if (next_is('/'))
+                {
+                    while(peek() != '\n')
+                    {
+                        // if(peek() == '\n')
+                        // {
+                        //     line++;
+                        // }
+                        pos++;
+                    }
+                }
+                else add_token(TokenType.DIV);break;
+                
+
             // omitting whitespace characters
             case ' ':
             case '\t':
