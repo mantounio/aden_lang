@@ -1,4 +1,5 @@
 using System;
+using System.Reflection.Metadata.Ecma335;
 using aden.Token_Type;
 using aden.TokenObject;
 
@@ -40,6 +41,10 @@ public class Lexer(string source)
             case '}' : add_token(TokenType.RIGHT_BRACE);break;
             case '[' : add_token(TokenType.LEFT_BRACKET);break;
             case ']' : add_token(TokenType.RIGHT_BRACKET);break;
+            case ',' : add_token(TokenType.COMMA);break;
+            case ':' : add_token(TokenType.COLON);break;
+            case ';' : add_token(TokenType.SEMI_COLON);break;
+            case '.' : add_token(TokenType.DOT);break;
 
             // omitting whitespace characters
             case ' ':
@@ -59,4 +64,6 @@ public class Lexer(string source)
        tokens.Add(new Token(type,lexeme,value,line));
     }
     private void add_token(TokenType type) => add_token(type,null);
+
+    private char peek() => _source[pos];
 }

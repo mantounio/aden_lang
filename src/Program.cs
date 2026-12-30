@@ -17,13 +17,11 @@ public class Driver
         {
             Console.WriteLine(item);
         }
-
-       
     }
 
     private static string read_source_content(string file_name)
     {
-        string?f_content = string.Empty;
+        string? f_content = string.Empty;
 
         try
         {

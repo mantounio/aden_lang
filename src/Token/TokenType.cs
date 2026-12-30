@@ -21,6 +21,19 @@ public enum TokenType
     SUB,
     MODULO,
     DIV,
+    EQUAL,
+    GREATER,
+    LESS,
+    BANG,
+
+    // two character tokens
+    GREATER_EQUAL,
+    LESS_EQUAL,
+    EQUAL_EQUAL,
+    BANG_EQUAL,
+
+    
+
 
     // EOF
     EOF,
