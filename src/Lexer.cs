@@ -1,5 +1,7 @@
 using System;
+using System.Linq.Expressions;
 using System.Reflection.Metadata.Ecma335;
+using System.Text.RegularExpressions;
 using aden.Token_Type;
 using aden.TokenObject;
 
@@ -46,6 +48,9 @@ public class Lexer(string source)
             case ';' : add_token(TokenType.SEMI_COLON);break;
             case '.' : add_token(TokenType.DOT);break;
 
+            // double character to Tokens:
+            case '>':add_token(next_is('=') ? TokenType.GREATER_EQUAL : TokenType.GREATER);break;
+
             // omitting whitespace characters
             case ' ':
             case '\t':
@@ -66,4 +71,11 @@ public class Lexer(string source)
     private void add_token(TokenType type) => add_token(type,null);
 
     private char peek() => _source[pos];
+    public bool next_is(char c)
+    {
+        if(peek() == c)
+            return true;
+
+        return false;
+    }
 }
