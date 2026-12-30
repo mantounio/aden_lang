@@ -1,7 +1,7 @@
 using System;
-using aden.Token.Type;
+using aden.Token_Type;
 
-namespace aden.Token;
+namespace aden.TokenObject;
 
 public class Token(TokenType tokenType,string lexeme,object value,int line)
 {
@@ -12,6 +12,6 @@ public class Token(TokenType tokenType,string lexeme,object value,int line)
 
     public override string ToString()
     {
-        return $"PRINTING SOME VALUES";
+        return $"type : {_tokenType}";
     }
 }

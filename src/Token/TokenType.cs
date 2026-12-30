@@ -1,6 +1,6 @@
 using System;
 
-namespace aden.Token.Type;
+namespace aden.Token_Type;
 
 public enum TokenType
 {
@@ -21,4 +21,7 @@ public enum TokenType
     SUB,
     MODULO,
     DIV,
+
+    // EOF
+    EOF,
 }

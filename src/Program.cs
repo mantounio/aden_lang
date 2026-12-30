@@ -1,6 +1,6 @@
 ﻿using aden.Tokenizer;
-using aden.Token;
-using aden.Token.Type;
+using aden.TokenObject;
+using aden.Token_Type;
 
 namespace aden.driver;
 
@@ -11,14 +11,16 @@ public class Driver
         Lexer lexer = new(read_source_content("source.aden"));
         Console.WriteLine("begin tokenizing");  
         lexer.Tokenize();
+
+        foreach(var item in lexer.tokens)
+        {
+            Console.WriteLine(item);
+        }
     }
 
     private static string read_source_content(string file_name)
     {
         string?f_content = string.Empty;
-        string path = $"./aden_source_code/{file_name}";
-
-        Console.WriteLine(File.Exists(path));
 
         try
         {
@@ -30,7 +32,7 @@ public class Driver
         
         catch(Exception e)
         {
-            Console.WriteLine(e.Message);
+            Console.WriteLine("Resolving Source Error : " + e.Message);
         }
 
         return f_content;
