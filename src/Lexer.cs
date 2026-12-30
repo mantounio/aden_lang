@@ -74,8 +74,11 @@ public class Lexer(string source)
     public bool next_is(char c)
     {
         if(peek() == c)
+        {
+            pos++;
             return true;
-
+        }
+        
         return false;
     }
 }
