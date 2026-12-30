@@ -10,12 +10,15 @@ public class Driver
     {
         Lexer lexer = new(read_source_content("source.aden"));
         Console.WriteLine("begin tokenizing");  
-        lexer.Tokenize();
 
-        foreach(var item in lexer.tokens)
+        List<Token> tokens = (List<Token>)lexer.Tokenize();
+
+        foreach(var item in tokens)
         {
             Console.WriteLine(item);
         }
+
+       
     }
 
     private static string read_source_content(string file_name)

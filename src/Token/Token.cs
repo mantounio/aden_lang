@@ -12,6 +12,6 @@ public class Token(TokenType tokenType,string lexeme,object value,int line)
 
     public override string ToString()
     {
-        return $"type : {_tokenType}";
+        return $"type : {_tokenType} \t\t lexeme : {_lexeme} \t\t value : {_value} \t\t line : {line}";
     }
 }
