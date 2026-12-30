@@ -2,7 +2,7 @@ using System;
 using aden.Token.Type;
 using aden.Token;
 
-namespace aden.Lexer;
+namespace aden.Tokenizer;
 
 public class Lexer(string source)
 {
@@ -14,8 +14,11 @@ public class Lexer(string source)
 
     public void Tokenize()
     {
+        
         char curr = _source[pos];
 
-        
+        Console.WriteLine(curr);
+
+        pos++;
     }
 }
