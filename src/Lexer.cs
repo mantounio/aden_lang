@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using aden.Token_Type;
 using aden.TokenObject;
 
@@ -49,6 +50,10 @@ public class Lexer(string source)
             case '<' : add_token(next_is('=') ? TokenType.LESS_EQUAL : TokenType.LESS);break;
             case '=' : add_token(next_is('=') ? TokenType.EQUAL_EQUAL : TokenType.EQUAL);break;
             case '!' : add_token(next_is('=') ? TokenType.BANG_EQUAL : TokenType.BANG);break;
+            
+            case '"':
+                String_Token();
+                break;
 
             case '/':
                 if (next_is('/'))
@@ -98,5 +103,17 @@ public class Lexer(string source)
         }
 
         return false;
+    }
+
+    private void String_Token()
+    {
+        while(peek() != '"')
+        {
+            pos++;
+        }
+        
+
+        //object str_val = _source[(start + 1) .. (pos - 1)];
+        add_token(TokenType.STRING,null!);
     }
 }

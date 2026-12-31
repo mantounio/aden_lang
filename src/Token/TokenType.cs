@@ -32,7 +32,8 @@ public enum TokenType
     EQUAL_EQUAL,
     BANG_EQUAL,
 
-    
+    // Literals
+    STRING,
 
 
     // EOF

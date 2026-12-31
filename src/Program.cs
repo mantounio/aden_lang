@@ -1,6 +1,7 @@
 ﻿using aden.Tokenizer;
 using aden.TokenObject;
 using aden.Token_Type;
+using System.Diagnostics;
 
 namespace aden.driver;
 
@@ -8,6 +9,8 @@ public class Driver
 {
     public static void Main(string[] args)
     {
+        Stopwatch stopwatch = new();
+        stopwatch.Start();
         Lexer lexer = new(read_source_content("source.aden"));
         Console.WriteLine("begin tokenizing");  
 
@@ -17,6 +20,8 @@ public class Driver
         {
             Console.WriteLine(item);
         }
+        stopwatch.Stop();
+        Console.WriteLine(stopwatch.ElapsedMilliseconds + "ms");
     }
 
     private static string read_source_content(string file_name)
