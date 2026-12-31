@@ -1,7 +1,3 @@
-using System;
-using System.Linq.Expressions;
-using System.Reflection.Metadata.Ecma335;
-using System.Text.RegularExpressions;
 using aden.Token_Type;
 using aden.TokenObject;
 
@@ -59,10 +55,10 @@ public class Lexer(string source)
                 {
                     while(peek() != '\n')
                     {
-                        // if(peek() == '\n')
-                        // {
-                        //     line++;
-                        // }
+                        if(peek() == '\n')
+                        {
+                            line++;
+                        }
                         pos++;
                     }
                 }
@@ -88,7 +84,11 @@ public class Lexer(string source)
     }
     private void add_token(TokenType type) => add_token(type,null);
 
-    private char peek() => _source[pos];
+    private char peek()
+    {
+        if(pos >= _source.Count()) return '\0';
+        return _source[pos];
+    }
     public bool next_is(char c)
     {
         if(peek() == c)
