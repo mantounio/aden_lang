@@ -21,7 +21,7 @@ public class Driver
             Console.WriteLine(item);
         }
         stopwatch.Stop();
-        Console.WriteLine(stopwatch.ElapsedMilliseconds + "ms");
+        Console.WriteLine($"[{stopwatch.ElapsedMilliseconds} ms]");
     }
 
     private static string read_source_content(string file_name)

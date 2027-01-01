@@ -78,6 +78,10 @@ public class Lexer(string source)
             case '\n':
                 line++;
                 break;
+
+            default:
+                if (is_digit(c)) Number_Token();break;
+                
         }
     }
 
@@ -105,15 +109,39 @@ public class Lexer(string source)
         return false;
     }
 
-    private void String_Token()
+    private void String_Token() // FIX : ADD UNTERMINATED STRINGS and FIX PEEK FOR STRING_TOKEN()
     {
         while(peek() != '"')
         {
+            if(peek() == '\n')
+            {
+                line++;
+            }
             pos++;
         }
-        
 
-        //object str_val = _source[(start + 1) .. (pos - 1)];
-        add_token(TokenType.STRING,null!);
+        pos++;
+
+        if(peek() != '"')
+        {
+            Console.WriteLine("Error : unterminated string");
+        }
+
+        object str_val = _source[(start + 1) .. (pos - 1)];
+        add_token(TokenType.STRING,str_val);
     }
+    
+    private bool is_digit(char c) => c >= '0' && c <= '9';
+
+    private void Number_Token()
+    {
+        while (is_digit(peek()))
+        {
+            pos++;
+        }
+
+        object number_val = Convert.ToInt32(_source[start .. pos]);
+        add_token(TokenType.NUMBER,number_val);
+    }
+    
 }
