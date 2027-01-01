@@ -36,7 +36,15 @@ public enum TokenType
     STRING,
     NUMBER,
     Identifier,
-
+    //KEYWORDS
+    VAR,
+    CONST,
+    WRITE,
+    IF,
+    ELSE,
+    FOR,
+    WHILE,
+    
     // EOF
     EOF,
 }
