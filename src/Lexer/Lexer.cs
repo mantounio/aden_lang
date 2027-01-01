@@ -21,7 +21,7 @@ public class Lexer(string source)
             start = pos;
             char_to_Token();
         }
-        tokens.Add(new Token(TokenType.EOF,null,null,line));
+        tokens.Add(new Token(TokenType.EOF,null!,null!,line));
         
         return tokens;
     }
@@ -96,7 +96,7 @@ public class Lexer(string source)
 
        tokens.Add(new Token(type,lexeme,value,line));
     }
-    private void add_token(TokenType type) => add_token(type,null);
+    private void add_token(TokenType type) => add_token(type,null!);
 
     private char peek()
     {
