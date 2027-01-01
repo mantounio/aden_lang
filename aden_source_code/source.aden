@@ -1,0 +1,7 @@
+const i = 10;
+
+write(i);
+
+var x = "hello world";
+
+write(x);

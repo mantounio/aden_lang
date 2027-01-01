@@ -43,4 +43,11 @@ public class Driver
 
         return f_content;
     }
+    // private static void print_to_file(string file_name,)
+    // {
+    //     using(StreamWriter writer = new($"./src/{file_name}"))
+    //     {
+    //         writer.()
+    //     }
+    // }
 }
