@@ -14,6 +14,17 @@ public class Lexer(string source)
     private int pos = 0;
     private int line = 1;
 
+    public Dictionary<string,TokenType> keywords{get;} = new()
+    {
+        {"var",TokenType.VAR},
+        {"const",TokenType.CONST},
+        {"write",TokenType.WRITE},
+        {"if",TokenType.IF},
+        {"else",TokenType.ELSE},
+        {"for",TokenType.FOR},
+        {"while",TokenType.WHILE}
+    };
+
     public IEnumerable<Token> Tokenize()
     {
         while(pos < _source.Count())
@@ -82,9 +93,7 @@ public class Lexer(string source)
 
             default:
                 if (is_digit(c)) Number_Token();
-                else if (is_alphabet(c)) Identifier_Token();
-                
-                
+                else if (is_alphabet(c)) Identifier_Or_Keyword_Token();
                 break;
                 
         }
@@ -156,15 +165,19 @@ public class Lexer(string source)
                c == '_';
     }
 
-    private void Identifier_Token()
+    private void Identifier_Or_Keyword_Token()
     {
         while(is_alphabet(peek()) || is_digit(peek()))
         {
             pos++;
         }
 
-        string identifier = _source[start .. pos];
-        add_token(TokenType.Identifier,identifier);
+        string val = _source[start .. pos];
+
+        if(keywords.TryGetValue(val,out TokenType value)) // if true it means it found a keyword otherwise means
+                                                          //                            it found a identifier
+            add_token(value,val);
+        else add_token(TokenType.Identifier,val);    
     }
     
 }
