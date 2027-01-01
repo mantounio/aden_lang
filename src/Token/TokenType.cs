@@ -35,7 +35,7 @@ public enum TokenType
     // Literals
     STRING,
     NUMBER,
-
+    Identifier,
 
     // EOF
     EOF,

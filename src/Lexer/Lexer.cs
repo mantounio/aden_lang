@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using aden.Token_Type;
 using aden.TokenObject;
@@ -80,7 +81,11 @@ public class Lexer(string source)
                 break;
 
             default:
-                if (is_digit(c)) Number_Token();break;
+                if (is_digit(c)) Number_Token();
+                else if (is_alphabet(c)) Identifier_Token();
+                
+                
+                break;
                 
         }
     }
@@ -134,7 +139,8 @@ public class Lexer(string source)
     private bool is_digit(char c) => c >= '0' && c <= '9';
 
     private void Number_Token()
-    {
+    {   
+
         while (is_digit(peek()))
         {
             pos++;
@@ -142,6 +148,23 @@ public class Lexer(string source)
 
         object number_val = Convert.ToInt32(_source[start .. pos]);
         add_token(TokenType.NUMBER,number_val);
+    }
+    private bool is_alphabet(char c)
+    {
+        return c >= 'a' && c <= 'z' ||
+               c >= 'A' && c <= 'Z' ||
+               c == '_';
+    }
+
+    private void Identifier_Token()
+    {
+        while(is_alphabet(peek()) || is_digit(peek()))
+        {
+            pos++;
+        }
+
+        string identifier = _source[start .. pos];
+        add_token(TokenType.Identifier,identifier);
     }
     
 }
