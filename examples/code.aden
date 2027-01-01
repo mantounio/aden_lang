@@ -1,3 +1,26 @@
-fn main(){
-    Write("")
+fn main(args : [?]?) void{
+    write("this is aden lang!");
+
+    const a : i32 = 10;
+    const b : ? = default; // implies that value is 0 by default
+
+    var arr : arr_i32 = [3]i32{1,2,3};
+
+    for(var i : i32 = 0; i < len(arr); i++){
+        write(arr[i] - len(arr));
+    }
+
+    if(len(args) > 0){
+        write("found the args");
+    }
+}
+
+fn get_inverse(str : string){
+    tmp : arr_c = [len(str)]char;
+
+    for(var i : i32 = len(str - 1); i != 0; i--){
+        arr_c[i] = str[i];
+    }
+
+    return arr_c.join_char();
 }
